@@ -1,55 +1,92 @@
 @import 'tailwindcss';
 
 /*
-  Paleta tomada de Zacatecas:
+  Paleta de Zacatecas
   cal      → muros encalados (fondo)
-  cantera  → cantera rosa de la catedral (bloque principal)
+  cantera  → cantera rosa de la catedral (bloques destacados)
   ancho    → chile ancho seco (texto)
   guajillo → chile guajillo (acento)
-  maguey   → penca de maguey (estado "disponible")
+  maguey   → penca de maguey (estado "disponible", elementos en línea)
+  plata    → plata de las minas (líneas y diagramas)
 */
 :root {
-  --cal: #f4f3ef;
-  --cantera: #ebd3c8;
-  --ancho: #2a1714;
-  --polvo: #6f605b;
-  --linea: #d9cfc9;
+  --cal: #f5f3ef;
+  --superficie: #fbfaf8;
+  --cantera: #e8cfc3;
+  --cantera-suave: #f2e4dd;
+  --ancho: #24140f;
+  --polvo: #6b5c56;
+  --linea: #ddd3cd;
+  --plata: #a3a6ab;
   --guajillo: #7a1426;
-  --guajillo-hover: #5e0f1d;
+  --guajillo-hover: #5c0e1c;
   --maguey: #3f5e48;
-  --sobre-acento: #f8f1ee;
+  --sobre-acento: #fbf3f0;
+  --burbuja-mia: #7a1426;
+  --burbuja-otra: #ffffff;
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --cal: #1b1312;
-    --cantera: #3a2521;
-    --ancho: #f1e7e2;
-    --polvo: #b8a8a2;
-    --linea: #43312d;
-    --guajillo: #e48b99;
-    --guajillo-hover: #f0a9b4;
-    --maguey: #92bf9f;
-    --sobre-acento: #2a1714;
+  :root:not([data-theme='light']) {
+    --cal: #1b1210;
+    --superficie: #231816;
+    --cantera: #3b2621;
+    --cantera-suave: #2c1d1a;
+    --ancho: #f2e9e4;
+    --polvo: #b9a9a3;
+    --linea: #42302b;
+    --plata: #7c7f85;
+    --guajillo: #e8909e;
+    --guajillo-hover: #f3b2bc;
+    --maguey: #94c2a1;
+    --sobre-acento: #24140f;
+    --burbuja-mia: #9b2a3c;
+    --burbuja-otra: #3b2b27;
+    color-scheme: dark;
   }
+}
+
+:root[data-theme='dark'] {
+  --cal: #1b1210;
+  --superficie: #231816;
+  --cantera: #3b2621;
+  --cantera-suave: #2c1d1a;
+  --ancho: #f2e9e4;
+  --polvo: #b9a9a3;
+  --linea: #42302b;
+  --plata: #7c7f85;
+  --guajillo: #e8909e;
+  --guajillo-hover: #f3b2bc;
+  --maguey: #94c2a1;
+  --sobre-acento: #24140f;
+  --burbuja-mia: #9b2a3c;
+  --burbuja-otra: #3b2b27;
+  color-scheme: dark;
 }
 
 @theme {
   --color-cal: var(--cal);
+  --color-superficie: var(--superficie);
   --color-cantera: var(--cantera);
+  --color-cantera-suave: var(--cantera-suave);
   --color-ancho: var(--ancho);
   --color-polvo: var(--polvo);
   --color-linea: var(--linea);
+  --color-plata: var(--plata);
   --color-guajillo: var(--guajillo);
   --color-guajillo-hover: var(--guajillo-hover);
   --color-maguey: var(--maguey);
   --color-sobre-acento: var(--sobre-acento);
+  --color-burbuja-mia: var(--burbuja-mia);
+  --color-burbuja-otra: var(--burbuja-otra);
   --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   --font-sans: 'Public Sans Variable', system-ui, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -57,6 +94,7 @@ body {
   color: var(--ancho);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
@@ -67,14 +105,21 @@ body {
 :focus-visible {
   outline: 3px solid var(--guajillo);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
-/* El único momento animado: el título entra una vez al cargar. */
-@keyframes entrar {
+/* Títulos display: Bricolage estrecha, con tracking cerrado. */
+.display {
+  font-family: var(--font-display);
+  font-stretch: 85%;
+  letter-spacing: -0.03em;
+}
+
+/* Único momento animado: los mensajes de la demo aparecen uno a uno al cargar. */
+@keyframes aparecer {
   from {
     opacity: 0;
-    transform: translateY(0.35em);
+    transform: translateY(10px) scale(0.98);
   }
   to {
     opacity: 1;
@@ -82,22 +127,16 @@ body {
   }
 }
 
-.titular span {
-  display: block;
-  animation: entrar 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-.titular span:nth-child(2) {
-  animation-delay: 0.12s;
-}
-.titular span:nth-child(3) {
-  animation-delay: 0.24s;
+.demo-paso {
+  animation: aparecer 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--paso) * 0.55s + 0.3s);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .titular span {
+  .demo-paso {
     animation: none;
   }
 }

@@ -11,7 +11,7 @@ npm run dev
 
 ## Editar el contenido
 
-Todo el texto (perfil, proyectos, experiencia, habilidades) está en `src/data.ts`.
+Todo el texto está en `src/content/es.ts` (español) y `src/content/en.ts` (inglés). Tu correo, GitHub, LinkedIn y los CV están en `perfil`, dentro de `src/components/ui.tsx`.
 Los CV en PDF están en `public/`.
 
 ## Publicar
