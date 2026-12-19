@@ -1,0 +1,103 @@
+@import 'tailwindcss';
+
+/*
+  Paleta tomada de Zacatecas:
+  cal      → muros encalados (fondo)
+  cantera  → cantera rosa de la catedral (bloque principal)
+  ancho    → chile ancho seco (texto)
+  guajillo → chile guajillo (acento)
+  maguey   → penca de maguey (estado "disponible")
+*/
+:root {
+  --cal: #f4f3ef;
+  --cantera: #ebd3c8;
+  --ancho: #2a1714;
+  --polvo: #6f605b;
+  --linea: #d9cfc9;
+  --guajillo: #7a1426;
+  --guajillo-hover: #5e0f1d;
+  --maguey: #3f5e48;
+  --sobre-acento: #f8f1ee;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cal: #1b1312;
+    --cantera: #3a2521;
+    --ancho: #f1e7e2;
+    --polvo: #b8a8a2;
+    --linea: #43312d;
+    --guajillo: #e48b99;
+    --guajillo-hover: #f0a9b4;
+    --maguey: #92bf9f;
+    --sobre-acento: #2a1714;
+  }
+}
+
+@theme {
+  --color-cal: var(--cal);
+  --color-cantera: var(--cantera);
+  --color-ancho: var(--ancho);
+  --color-polvo: var(--polvo);
+  --color-linea: var(--linea);
+  --color-guajillo: var(--guajillo);
+  --color-guajillo-hover: var(--guajillo-hover);
+  --color-maguey: var(--maguey);
+  --color-sobre-acento: var(--sobre-acento);
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-sans: 'Public Sans Variable', system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cal);
+  color: var(--ancho);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--guajillo);
+  color: var(--sobre-acento);
+}
+
+:focus-visible {
+  outline: 3px solid var(--guajillo);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* El único momento animado: el título entra una vez al cargar. */
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.titular span {
+  display: block;
+  animation: entrar 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.titular span:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.titular span:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .titular span {
+    animation: none;
+  }
+}
