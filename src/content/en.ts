@@ -88,7 +88,7 @@ export const en: Content = {
           'Firebase Cloud Messaging',
         ],
         codigo: 'https://github.com/danielopez98/aliapp',
-        caso: '/proyectos/aliapp',
+        caso: '/proyectos/aliapp/',
         pendiente: 'Add real screenshots: chat, map and video call.',
       },
       {

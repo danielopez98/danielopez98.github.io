@@ -81,7 +81,7 @@ export default function Aliapp() {
   const { t } = usePrefs();
   const c = t.aliapp;
   const proyecto = t.proyectos.items.find((p) => p.id === 'aliapp');
-  useSeo(t.seo.tituloAliapp, t.seo.descripcionAliapp, '/proyectos/aliapp');
+  useSeo(t.seo.tituloAliapp, t.seo.descripcionAliapp, '/proyectos/aliapp/');
 
   return (
     <article>

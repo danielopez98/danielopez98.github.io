@@ -105,7 +105,7 @@ export const es = {
           'Firebase Cloud Messaging',
         ],
         codigo: 'https://github.com/danielopez98/aliapp',
-        caso: '/proyectos/aliapp',
+        caso: '/proyectos/aliapp/',
         pendiente: 'Agregar capturas reales: chat, mapa y videollamada.',
       },
       {
